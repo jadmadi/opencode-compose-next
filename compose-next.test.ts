@@ -88,6 +88,15 @@ describe("execute", () => {
   })
 })
 
+describe("reviewer agent", () => {
+  test("denies edit and shell permissions", async () => {
+    const source = await Bun.file(new URL("./agents/reviewer.md", import.meta.url)).text()
+    expect(source).toContain("action: edit")
+    expect(source).toContain("action: shell")
+    expect(source.match(/effect: deny/g)?.length).toBe(2)
+  })
+})
+
 describe("version", () => {
   test("VERSION matches package.json", async () => {
     const pkg = (await Bun.file(new URL("./package.json", import.meta.url)).json()) as { version: string }
