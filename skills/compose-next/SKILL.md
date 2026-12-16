@@ -142,16 +142,22 @@ After implementation is verified and before finalizing the feature document, dis
 Provide the reviewer:
 
 - the applicable spec sections and acceptance criteria;
-- the worktree path, base branch, base SHA, head SHA, and the exact diff command or a precomputed diff;
+- the worktree path, base branch, base SHA, head SHA, and a precomputed diff;
 - a compact verification summary: one line per command with `PASS`, `FAIL`, or `PRE-EXISTING`, plus test counts when available. Do not paste full command output unless a specific failure needs it.
 
-Do not provide an implementer-authored narrative. The reviewer may inspect the diff and run additional commands to validate its conclusions. It must not repeat a command already reported as passing, especially a heavy end-to-end suite, unless the result is stale, the code changed afterward, or concrete evidence makes the result suspect. Before any justified rerun, confirm no equivalent command is still running. Missing evidence should be reported or gathered with the cheapest non-duplicative command.
+Do not provide an implementer-authored narrative. The installed reviewer is
+read-only and denies edit and shell, so it inspects the diff and repository
+files with read tools and relies on the provided verification summary. Report
+missing evidence instead of asking for a rerun. If the fallback `general` agent
+is used, it may run additional read-only checks but must not repeat a command
+already reported as passing unless the code changed afterward or concrete
+evidence makes the result suspect.
 
 Use a reviewer model at least as capable as the strongest implementer it reviews.
 
 Require separate conclusions for:
 
-1. Spec compliance - every acceptance criterion is met and points to evidence in the diff or in reviewer-observed command output.
+1. Spec compliance - every acceptance criterion is met and points to evidence in the diff, repository files, or verification summary.
 2. Correctness - logic, boundaries, error handling, regressions, and tests are sound, including issues outside the written spec.
 3. Codebase consistency - naming, structure, and local conventions match the surrounding code.
 

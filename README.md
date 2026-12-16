@@ -14,7 +14,7 @@ evidence. A fresh reviewer checks the change before you merge.
 | ----------------------------- | ------------------------------------------------------- |
 | `compose-next.ts`             | Plugin that registers the `/compose-next` command       |
 | `skills/compose-next/SKILL.md`| The workflow contract                                   |
-| `agents/reviewer.md`          | Read-only reviewer subagent used in the Review phase    |
+| `agents/reviewer.md`          | Read-only reviewer (denies edit and shell) for Review   |
 
 ## OpenCode
 
@@ -42,9 +42,9 @@ opencode2 api get /api/command | grep compose-next
 
 For one project, install the skill under `.opencode/skills/` and the agent under
 `.opencode/agents/` instead, and put the plugin under `.opencode/plugins/`.
-Tested against OpenCode v2.1.4.
+Tested against OpenCode v2.5.1.
 
-To pin a release, replace `main` in the URL with a tag such as `v2026.10.1`.
+To pin a release, replace `main` in the URL with a tag such as `v2026.12.0`.
 
 ## Use
 
@@ -62,7 +62,8 @@ command attaches the skill and forwards your text.
 - Workspace uses the worktree directory from your config (`worktree.directory`),
   otherwise `.worktrees/<slug>`.
 - The Review phase uses the `reviewer` subagent when it is installed, otherwise
-  `general`.
+  `general`. The installed reviewer is read-only: its permissions deny edit and
+  shell, and it works from the supplied diff and verification summary.
 - The spec path is `docs/compose/spec/<feature>.md`. A user-specified path
   overrides it.
 
@@ -78,6 +79,7 @@ command attaches the skill and forwards your text.
 
 ```sh
 bun test
+aube run test:tear
 ```
 
 ## Attribution
